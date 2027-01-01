@@ -109,8 +109,8 @@
 
   /* One quiet reveal for photos. */
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px" });
-  /* Visa stamps land when the heading comes into view. */
-  const pressed = new IntersectionObserver(([e]) => { if (e.isIntersecting) { $(".around").classList.add("press"); pressed.disconnect(); } }, { threshold: .25 });
-  pressed.observe($(".v-text h2"));
+  /* Visa stamps land when any part of the section is in the upper two thirds of the screen. */
+  const pressed = new IntersectionObserver(([e]) => { if (e.isIntersecting) { $(".around").classList.add("press"); pressed.disconnect(); } }, { rootMargin: "0px 0px -35% 0px" });
+  pressed.observe($(".visas"));
   $$(".sixty li img").forEach(el => { el.classList.add("rise"); io.observe(el); });
 })();
